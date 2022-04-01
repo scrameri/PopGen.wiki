@@ -1,5 +1,5 @@
 ## Description
-... 
+Trim and quality-filter raw sequencing reads using `trimmomatic`, for a batch of samples in parallel.
 
 ## Usage
 ```
@@ -30,19 +30,18 @@ trimmomatic
 
 
 ## Details
+The `adaptorfile` passed via `-a` needs to contain valid FASTA sequences of adaptors used for library preparation and sequencing.
 
 
 ## Value
 For each sample (${name}), the following files will be written to the output directory (pwd by default):
 ```
-- ${name}.trim1.fastq.gz
-- ${name}.trim2.fastq.gz
-- logs/${name}.U1.fastq.gz
-- logs/${name}.U2.fastq.gz
-- logs/${name}.log
-
-
-
+- ${name}.trim1.fastq.gz     Trimmed forward reads.
+- ${name}.trim2.fastq.gz     Trimmed reverse reads.
+- logs/${name}.U1.fastq.gz   Unpaired forward reads.
+- logs/${name}.U2.fastq.gz   Unpaired reverse reads.
+- logs/${name}.log           Trimming log file.
+- logs/${name}.err           Trimming err file.
 ```
 
 ## Examples
