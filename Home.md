@@ -2,4 +2,5 @@
 
 This wiki contains documentation of the following R functions
 
-- [thin.sampling](https://github.com/scrameri/PopGen/wiki/thin.sampling)
+- [trim.fastq.sh](https://github.com/scrameri/PopGen/wiki/trim.fastq.sh)
+- ...
