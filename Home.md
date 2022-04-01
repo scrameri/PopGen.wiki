@@ -2,4 +2,4 @@
 
 This wiki contains documentation of the following R functions
 
-- thin.sampling
+- [thin.sampling](https://github.com/scrameri/PopGen/wiki/thin.sampling)
