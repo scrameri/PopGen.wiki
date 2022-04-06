@@ -4,7 +4,7 @@ Identify variables with diagnostic value, as indicated by the *True Positive Rat
 ## Usage
 ```
 get.diag(df, fac, level = nlevels(fac)-1, verbose = TRUE, quantitative = FALSE,
-         min.tpr = 0.5, thresh = NULL, max.thresholds = 1000)
+         min.tpr = 0.8, thresh = NULL, max.thresholds = 1000)
 ```
 
 ## Arguments
@@ -16,10 +16,11 @@ fac            grouping factor (same length as nrow(df))
 # Optional 
 level          grouping level. 1 only searches diagnostic features in a single group, nlevels(fac)-1
                [default] considers all possible combinations of grouping factor levels.
-verbose        whether to be verbose during compuations [default: TRUE]
-quantitative   if TRUE, all variable are assumed to be quantitative (rather than a mix of quantitative and binary dummy variables)
+verbose        whether to be verbose during compuations [default: TRUE].
+quantitative   if TRUE, all variable are assumed to be quantitative (rather than a mix of 
+               quantitative and binary dummy variables).
 min.tpr        minimum true positive rate.
-thresh         set a unique threshold (useful for genetic allele tables: set thresh = 2 for fixed homozygote)
+thresh         set a variable threshold (useful for genetic allele tables: thresh = 2 for fixed homozygote)
 max.thresholds if there are more than <max.thresholds> unique values in a quantitative variable,
                <max.thresholds> thresholds are computed and used.
 ``` 
