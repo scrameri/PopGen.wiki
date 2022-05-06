@@ -22,7 +22,7 @@ palette.col     color palette for samples points [DEFAULT: same as spider color 
 labelfac        df column name of sample labels variable [DEFAULT: rownames(df)]
 labels          if TRUE, will draw repulsive point labels (needs ggrepel package) [DEFAULT: FALSE]
 label.size      size of sample labels [DEFAULT: 2.5]
-max.overlaps    passed to ggrepel::geom_text_repel: Exclude text labels that overlap too many things
+max.overlaps    passed to ggrepel::geom_text_repel: Exclude text labels that overlap too many things [DEFAULT: 10000]
 plot            if TRUE, will print the ggplot [DEFAULT: TRUE]
 ```
   
