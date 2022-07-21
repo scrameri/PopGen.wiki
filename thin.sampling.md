@@ -32,15 +32,16 @@ verbose       if TRUE, will print progress to screen.
 
 
 ## Details
-If < `max` samples are available in a group, all samples are selected regardless of `dist_tresh` and `criterion_thresh`.
+
 
 ## Value
 A list with the following components:
 ```
-- selected        List with one element per group, with samples passing criterion_thresh and dist_thresh, except if < max samples exist.
-- strict          List with one element per group, with samples passing criterion_thresh and dist_thresh (may be less than max per group)
-- pass_criterion  List with one element per group, with samples passing criterion_thresh.
-- distant         List with one element per group, with samples passing dist_thresh.
+- dist            List with one element per group, with samples passing dist_thresh
+- crit            List with one element per group, with samples passing criterion_thresh
+- dist.max        List with one element per group, with <max> best samples passing dist_trhesh
+- dist.crit       List with one element per group, with samples passing dist_trhesh and criterion_thresh
+- dist.crit.max   List with one element per group, with <max> best samples passing dist_trhesh and criterion_thresh
 ```
 
 ## Examples
