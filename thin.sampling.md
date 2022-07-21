@@ -1,12 +1,11 @@
 ## Description
-Select a subset of samples from a spatial data.frame and ecological resitance map (**TransitionLayer**), such that **populations**
-in the data set are **equally represented** and making sure that the selected samples have a **minimum distance** to the next selected sample. Sampling can further be stratified using a **quality** criterion and threshold.
+Select a subset of samples from a spatial data.frame, such that **populations** in the data set are **equally represented** and making sure that the selected samples have a **minimum distance** to the next selected sample, either based on ellipsoid distances between samples or an ecological resitance map (**TransitionLayer**). Sampling can further be controlled using a **quality** criterion and threshold.
  
 
 ## Usage
 ```
-thin.sampling(t.layer, df, lon, lat, fac, id = rownames(df),
-              actel = FALSE, dist_thresh = 1E04,
+thin.sampling(df, lon, lat, fac, t.layer, id = rownames(df),
+              actel = FALSE, dist_thresh = 1E04, proj4string = CRS("+init=epsg:4326"),
               max = 5, criterion = NULL, criterion_thresh = NULL,
               minimize = FALSE, verbose = TRUE)
 ```
@@ -14,24 +13,21 @@ thin.sampling(t.layer, df, lon, lat, fac, id = rownames(df),
 ## Arguments
 ```
 # Required
-t.layer          TransitionLayer as computed by actel::transitionLayer(). This defines the resistance map to calculate
-                 ccologically meaningful distances.
-df               data.frame with lon, lat, fac columns
-lon              Name of column in df with longitude (lon) data
-lat              Name of column in df with latitude (lat) data
-fac              Name of column in df with grouping factor (will be converted to factor)
+df            data.frame with lon, lat, fac columns.
+lon/lat       name of column in df with longitude (lon) / latitude (lat).
+fac           name of column in df with grouping factor (will be converted to factor).
 
 # Optional
-id               Name of column in df with sample identifyer [DEFAULT: rownames]
-actel            Passed to actel::distancesMatrix() [DEFAULT: FALSE]
-dist_tresh       Distance threshold in meters. Only a single sample out of a group of samples with 
-                 distance < dist_thresh is selected [DEFAULT: 10000], except if < max samples exist.
-max              Maximum number of samples selected per group [DEFAULT: 5]
-criterion        Name of column in df with criterion to choose from multiple individuals [DEFAULT: NULL = no criterion]
-criterion_thresh Numeric threshold. Samples not meeting this threshold will not be selected, except if < max samples exist.
-minimize         If TRUE, will select samples with a small value of criterion. If FALSE [DEFAULT],
-                 will select samples with a large value of criterion.
-
+t.layer       TransitionLayer as outputted from actel::transitionLayer. If NULL, the euclidean distances between individuals is taken.
+id            name of column in df with sample identifyer [DEFAULT: rownames(df)].
+actel         passed to actel::distancesMatrix.
+dist_tresh    distance threshold in meters. Only a single sample out of a group of samples with distance < dist_thresh is selected [DEFAULT: 10000].
+proj4string   projection string of class CRS-class [DEFAULT: long/lat WGS84 = EPSG 4326].
+max           maximum number of samples selected per group.
+criterion     name of column in df with criterion to choose from multiple individuals [DEFAULT: NULL = no criterion, in which case the maximum distance is used].
+criterion_thresh numeric threshold. Samples will be selected by taking this criterion into account.
+minimize      if TRUE, will prioritize/select samples with a small value of criterion. If FALSE [DEFAULT], will prioritize/select samples with a large value of criterion.
+verbose       if TRUE, will print progress to screen.
 ```
 
 
