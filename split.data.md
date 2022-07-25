@@ -16,7 +16,7 @@ split.data(X, fac, group = NULL, by = NULL, SplitRatio = 2/3,
 ```
 # Required
 X           data.frame      complete dataset to be split by rows
-fac         factor          grouping factor of X (can also be a character string, or a column name of X)
+fac         factor          grouping factor of X (can also be a character vector, or a column name of X)
 
 # Optional
 group       character       (optional) column name of X denoting a grouping variable. Rows of the same grouping variable cannot be split into different sets. Often, this variable contains an identifyer for individuals, in cases where there are multiple samples per individual. If NULL, rows will be split randomly into a training and test set.
