@@ -44,7 +44,7 @@ A list with the following components:
 
 - args    # list of split.data() arguments used
 
-- summary # data.frame giving a summary of proportions have eventually been assigned to the training and test sets, for each per grouping factor level
+- summary # data.frame giving a summary of proportions that have eventually been assigned to the training and test sets, for each grouping factor level
 ```
 
 ## Examples
