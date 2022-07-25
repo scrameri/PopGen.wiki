@@ -36,7 +36,7 @@ A list with the following components:
 ```
 - Xtrain  # training set (for model fitting / training)
 - Xtest   # test set (for model validation / evaluation)
-- Xnew    # new set (additional samples, which may be used to predict the trained or also untrained classes)
+- Xnew    # new set (additional samples with dropped classes, including classes that do not meet <nmin> and therefore do not appear in the training or test sets)
   
 - Ytrain  # training grouping factor
 - Ytest   # test set grouping factor
