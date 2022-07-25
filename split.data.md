@@ -3,7 +3,7 @@ Divide a `data.frame` into a training set (for model fitting / training), a test
 
 This function allows to specify stratification variables, such that specific rows in the input `data.frame` are not split into different sets (useful e.g. for individual identifier variables), or conversely, that different rows tend to be split into different sets.
 
-The function is further flexible with regard to the percentage of rows that should be allocated to the training vs. the test set, the minimum number of samples per retained grouping factor level, and also allows to specify grouping factor levels that should be entirely removed from consideration.
+The function further allows to specify the percentage of rows that should be allocated to the training vs. the test set, the minimum number of samples per retained grouping factor level, and also allows to specify grouping factor levels that should be entirely removed from consideration.
 
 
 ## Usage
