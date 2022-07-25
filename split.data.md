@@ -1,6 +1,10 @@
 ## Description
-Divide a `data.frame` into a training set (for model fitting / training), a test set (for model evaluation), and a new set (with additional samples which are not used for model fitting but may be used to evaluate the model on completely new data). This function allows to specify stratification variables, such that specific rows in the input data.frame are not split into different sets (useful e.g. for individual identifier variables), or conversely, that different rows tend to be split into different sets. 
- 
+Divide a `data.frame` into a training set (for model fitting / training), a test set (for model evaluation), and a new set (with additional samples which are not used for model fitting but may be used to evaluate the model on completely new data).
+
+This function allows to specify stratification variables, such that specific rows in the input `data.frame` are not split into different sets (useful e.g. for individual identifier variables), or conversely, that different rows tend to be split into different sets.
+
+The function is further flexible with regard to the percentage of rows that should be allocated to the training vs. the test set, the minimum number of samples per retained grouping factor level, and also allows to specify grouping factor levels that should be entirely removed from consideration.
+
 
 ## Usage
 ```
