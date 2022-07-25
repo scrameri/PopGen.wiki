@@ -50,6 +50,7 @@ A list with the following components:
 ## Examples
 ```
 data(iris)
+source("https://raw.githubusercontent.com/scrameri/PopGen/main/src/split.data.R")
 dtraintest <- split.data(X = iris, fac =  "Species", SplitRatio = 0.65)
 ```  
 
