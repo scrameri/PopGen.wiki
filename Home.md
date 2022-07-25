@@ -1,6 +1,8 @@
 # Welcome to the PopGen wiki!
 
-This wiki contains documentation of the following R functions
+This wiki contains documentation of some potentially useful R functions, which are currently not packaged and available on CRAN (see list to the right).
+
+Some featured functions:
 
 ## thin samples using geographic information and other variables
 - [thin.sampling](https://github.com/scrameri/PopGen/wiki/thin.sampling)
